@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="ANIMATION AI STUDIO - Create amazing AI anime and cinematic videos.">
+  <title>ANIMATION AI STUDIO</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#090b16;color:#f5f5ff;font-family:Arial,sans-serif}
+    header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #25283c}
+    .logo{font-size:20px;font-weight:900;color:#a99aff}
+    .hero{text-align:center;padding:65px 18px 35px}
+    .tag{color:#a99aff;font-size:12px;letter-spacing:3px}
+    h1{font-size:clamp(32px,7vw,60px);margin:18px 0}
+    h1 span{color:#9d8bff}
+    .hero p{color:#a9aec5;line-height:1.7;max-width:600px;margin:auto}
+    .container{max-width:950px;margin:20px auto;padding:18px}
+    .panel{background:#131629;border:1px solid #292d49;border-radius:18px;padding:22px}
+    .panel h2{margin-top:0}
+    label{display:block;margin:18px 0 8px;color:#c7c9dc;font-size:14px}
+    input,textarea,select{width:100%;padding:14px;border-radius:10px;border:1px solid #333852;background:#0c1020;color:white;font-size:15px}
+    textarea{min-height:120px;resize:vertical}
+    button{border:0;border-radius:10px;padding:14px 20px;background:#8b78ff;color:white;font-weight:bold;font-size:15px;cursor:pointer}
+    button:hover{opacity:.88}
+    .generate{width:100%;margin-top:20px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .feature{background:#131629;padding:20px;border:1px solid #292d49;border-radius:14px}
+    .feature h3{color:#b3a5ff}
+    .feature p{color:#a9aec5;font-size:13px;line-height:1.6}
+    .note{color:#a9aec5;font-size:12px;line-height:1.6;margin-top:15px}
+    footer{text-align:center;color:#81869e;padding:35px 15px;font-size:13px}
+    @media(max-width:550px){.grid{grid-template-columns:1fr}.hero{padding-top:45px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">✦ ANIMATION AI STUDIO</div>
+    <span>AI CREATOR</span>
+  </header>
+
+  <section class="hero">
+    <div class="tag">CREATE • ANIMATE • IMAGINE</div>
+    <h1>Your Imagination.<br><span>AI Animation.</span></h1>
+    <p>Create anime scenes, cinematic videos and amazing visual stories with AI.</p>
+  </section>
+
+  <main class="container">
+    <section class="panel">
+      <h2>🎬 Create Your Video</h2>
+
+      <label for="mode">Generation Mode</label>
+      <select id="mode">
+        <option>Text to Video</option>
+        <option>Image to Video</option>
+        <option>First Frame to Last Frame</option>
+        <option>Anime Scene</option>
+      </select>
+
+      <label for="prompt">Describe Your Scene</label>
+      <textarea id="prompt" placeholder="Describe your anime scene..."></textarea>
+
+      <div class="grid">
+        <div>
+          <label for="ratio">Aspect Ratio</label>
+          <select id="ratio">
+            <option>9:16 Portrait</option>
+            <option>16:9 Landscape</option>
+            <option>1:1 Square</option>
+          </select>
+        </div>
+        <div>
+          <label for="duration">Duration</label>
+          <select id="duration">
+            <option>5 seconds</option>
+            <option>10 seconds</option>
+            <option>15 seconds</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="generate" id="generate">✨ Generate Video</button>
+      <p class="note" id="status">AI generation service will be connected in the next development step.</p>
+    </section>
+
+    <section style="margin-top:35px">
+      <h2>Studio Features</h2>
+      <div class="grid">
+        <div class="feature">
+          <h3>🎥 Text to Video</h3>
+          <p>Turn your imagination into cinematic scenes.</p>
+        </div>
+        <div class="feature">
+          <h3>🖼️ Image to Video</h3>
+          <p>Animate your images with AI.</p>
+        </div>
+        <div class="feature">
+          <h3>⚔️ Anime Creator</h3>
+          <p>Create original anime characters and action scenes.</p>
+        </div>
+        <div class="feature">
+          <h3>🎞️ Story Generator</h3>
+          <p>Build stories using multiple cinematic scenes.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    ANIMATION AI STUDIO © 2026<br>
+    Create your own universe.
+  </footer>
+
+  <script>
+    document.getElementById("generate").addEventListener("click", () => {
+      const prompt = document.getElementById("prompt").value.trim();
+      const status = document.getElementById("status");
+
+      if (!prompt) {
+        status.textContent = "Please describe your video scene first.";
+        return;
+      }
+
+      status.textContent = "Studio interface is ready. AI generation API will be connected soon.";
+    });
+  </script>
+</body>
+</html>
