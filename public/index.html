@@ -1,52 +1,329 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b16">
+<meta name="theme-color" content="#050914">
 <meta name="description" content="ANIMATION AI STUDIO - Create AI anime and cinematic videos.">
 <title>ANIMATION AI STUDIO</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090b16;color:#f5f5ff;font-family:Arial,sans-serif}
-header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #25283c}
-.logo{font-size:20px;font-weight:900;color:#a99aff}
-.hero{text-align:center;padding:55px 18px 30px}
-.tag{color:#a99aff;font-size:12px;letter-spacing:3px}
-h1{font-size:clamp(32px,7vw,60px);margin:18px 0}
-h1 span{color:#9d8bff}
-.hero p{color:#a9aec5;line-height:1.7;max-width:600px;margin:auto}
-.container{max-width:950px;margin:20px auto;padding:18px}
-.panel{background:#131629;border:1px solid #292d49;border-radius:18px;padding:22px}
-label{display:block;margin:18px 0 8px;color:#c7c9dc;font-size:14px}
-input,textarea,select{width:100%;padding:14px;border-radius:10px;border:1px solid #333852;background:#0c1020;color:white;font-size:15px}
-textarea{min-height:120px;resize:vertical}
-button{border:0;border-radius:10px;padding:12px 18px;background:#8b78ff;color:white;font-weight:bold;font-size:14px;cursor:pointer}
-button:hover{opacity:.88}
-button:disabled{opacity:.5;cursor:not-allowed}
-.generate{width:100%;margin-top:20px;padding:16px;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.feature{background:#131629;padding:20px;border:1px solid #292d49;border-radius:14px}
-.feature h3{color:#b3a5ff}
-.feature p{color:#a9aec5;font-size:13px;line-height:1.6}
-.note{color:#a9aec5;font-size:12px;line-height:1.6;margin-top:15px;overflow-wrap:anywhere}
-.upload-box{border:2px dashed #6557b5;border-radius:14px;padding:20px;text-align:center;background:#0c1020;margin-top:12px}
-.upload-box p{color:#a9aec5;font-size:13px}
-.upload-box input{display:none}
-.upload-btn{display:inline-block;background:#6654d9;padding:12px 20px;border-radius:9px;cursor:pointer;font-weight:bold}
-.preview{display:none;width:100%;max-height:250px;object-fit:contain;border-radius:10px;margin-top:15px;background:#090b16}
-.remove{background:#b43d5b;margin-top:10px}
-.upload-section{display:none}
-.upload-section.active{display:block}
-.frame-title{color:#b3a5ff;font-size:14px;font-weight:bold;margin-top:18px}
-#result{display:none;margin-top:25px;padding:18px;background:#0c1020;border:1px solid #39345f;border-radius:14px}
-#videoPreview{width:100%;max-height:500px;background:#000;border-radius:10px;margin-top:12px}
-.download{display:inline-block;margin-top:15px;background:#6654d9;color:white;text-decoration:none;padding:13px 20px;border-radius:9px;font-weight:bold}
-.progress-track{height:7px;background:#25283c;border-radius:10px;overflow:hidden;margin-top:12px}
-.progress-bar{height:100%;width:0%;background:#9d8bff;transition:width .3s}
-footer{text-align:center;color:#81869e;padding:35px 15px;font-size:13px}
-@media(max-width:550px){.grid{grid-template-columns:1fr}.hero{padding-top:40px}}
+
+:root{
+  --bg:#050914;
+  --panel:#0c1425;
+  --card:#101d32;
+  --blue:#168bff;
+  --cyan:#38c8ff;
+  --text:#f4f8ff;
+  --muted:#9aabc5;
+  --border:#1d3658;
+}
+
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse at 50% 0%,#10264a 0%,transparent 48%),
+    var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+
+header{
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  background:rgba(5,9,20,.94);
+  position:sticky;
+  top:0;
+  z-index:10;
+  backdrop-filter:blur(14px);
+}
+
+.logo{
+  font-size:20px;
+  font-weight:900;
+  color:var(--cyan);
+  text-shadow:0 0 15px #168bff80;
+}
+
+header span{
+  color:#8bbfff;
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+.hero{
+  text-align:center;
+  padding:65px 18px 35px;
+}
+
+.tag{
+  color:var(--cyan);
+  font-size:12px;
+  letter-spacing:4px;
+  font-weight:bold;
+}
+
+h1{
+  font-size:clamp(32px,7vw,60px);
+  margin:20px 0;
+  line-height:1.15;
+}
+
+h1 span{
+  color:var(--cyan);
+  text-shadow:0 0 25px #168bff70;
+}
+
+.hero p{
+  color:var(--muted);
+  line-height:1.8;
+  max-width:600px;
+  margin:auto;
+}
+
+.container{
+  max-width:950px;
+  margin:20px auto;
+  padding:18px;
+}
+
+.panel{
+  background:linear-gradient(145deg,#101d32,#091222);
+  border:1px solid #214875;
+  border-radius:20px;
+  padding:24px;
+  box-shadow:0 15px 50px #0008,0 0 25px #087bff12;
+}
+
+h2{
+  color:#f4f8ff;
+}
+
+label{
+  display:block;
+  margin:18px 0 8px;
+  color:#c8dcf7;
+  font-size:14px;
+}
+
+input,textarea,select{
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid #24476f;
+  background:#071020;
+  color:white;
+  font-size:15px;
+  outline:none;
+  transition:.2s;
+}
+
+input:focus,textarea:focus,select:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #168bff20;
+}
+
+textarea{
+  min-height:120px;
+  resize:vertical;
+}
+
+button{
+  border:1px solid #45aaff;
+  border-radius:10px;
+  padding:12px 18px;
+  background:linear-gradient(135deg,#0878ed,#16b6ff);
+  color:white;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 5px 18px #087bff35;
+  transition:.2s;
+}
+
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 25px #087bff65;
+}
+
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.generate{
+  width:100%;
+  margin-top:20px;
+  padding:17px;
+  font-size:17px;
+  letter-spacing:.5px;
+  background:linear-gradient(90deg,#0878ed,#12c4ff);
+  box-shadow:0 0 25px #168bff35;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+
+.feature{
+  background:linear-gradient(145deg,#101f36,#0a1425);
+  padding:22px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  transition:.25s;
+}
+
+.feature:hover{
+  border-color:var(--blue);
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px #087bff20;
+}
+
+.feature h3{
+  color:var(--cyan);
+}
+
+.feature p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+}
+
+.note{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  margin-top:15px;
+  overflow-wrap:anywhere;
+}
+
+.upload-box{
+  border:2px dashed #2775bd;
+  border-radius:14px;
+  padding:20px;
+  text-align:center;
+  background:#081426;
+  margin-top:12px;
+}
+
+.upload-box p{
+  color:var(--muted);
+  font-size:13px;
+}
+
+.upload-box input{
+  display:none;
+}
+
+.upload-btn{
+  display:inline-block;
+  background:linear-gradient(135deg,#086fe0,#0aa8e9);
+  padding:12px 20px;
+  border-radius:9px;
+  cursor:pointer;
+  font-weight:bold;
+  color:white;
+}
+
+.preview{
+  display:none;
+  width:100%;
+  max-height:250px;
+  object-fit:contain;
+  border-radius:10px;
+  margin-top:15px;
+  background:#030813;
+}
+
+.remove{
+  background:#b83255;
+  border-color:#e05b79;
+  margin-top:10px;
+}
+
+.upload-section{
+  display:none;
+}
+
+.upload-section.active{
+  display:block;
+}
+
+.frame-title{
+  color:var(--cyan);
+  font-size:14px;
+  font-weight:bold;
+  margin-top:18px;
+}
+
+#result{
+  display:none;
+  margin-top:25px;
+  padding:18px;
+  background:#081426;
+  border:1px solid #2775bd;
+  border-radius:14px;
+}
+
+#videoPreview{
+  width:100%;
+  max-height:500px;
+  background:#000;
+  border-radius:10px;
+  margin-top:12px;
+}
+
+.download{
+  display:inline-block;
+  margin-top:15px;
+  background:linear-gradient(135deg,#0878ed,#12baff);
+  color:white;
+  text-decoration:none;
+  padding:13px 20px;
+  border-radius:9px;
+  font-weight:bold;
+}
+
+.progress-track{
+  height:7px;
+  background:#17243a;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:12px;
+}
+
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#0878ed,#38c8ff);
+  box-shadow:0 0 12px #168bff;
+  transition:width .3s;
+}
+
+footer{
+  text-align:center;
+  color:#7186a5;
+  padding:35px 15px;
+  font-size:13px;
+  border-top:1px solid var(--border);
+  margin-top:30px;
+}
+
+@media(max-width:550px){
+  .grid{grid-template-columns:1fr}
+  .hero{padding-top:40px}
+  .panel{padding:17px}
+  .logo{font-size:16px}
+}
 </style>
 </head>
 
